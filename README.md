@@ -6,9 +6,11 @@
 
 ## 1. 환경과 설치
 
-- Python 3.10
+- Python 3.10 (버전은 `requirements.txt`에 고정, 다른 노트북에서 재실행해 시험 결과가 같게 나오는 것을 확인함)
 
 ```bash
+git clone https://github.com/krelvisgames-creator/ai-ml-final-20242134.git
+cd ai-ml-final-20242134
 pip install -r requirements.txt
 ```
 
@@ -22,6 +24,9 @@ scripts/
   p3_train.py                  학습 + 검증·시험 평가 (혼동 행렬 저장)
   p4_predict.py                시험 영상 프레임별 예측, 작업률
   p5_demo_video.py             데모 영상 (예측 라벨 · 확신도 · 오답 표시)  ※ 원본 영상이 있을 때만
+  p6_blur_face.py              데모용 얼굴 모자이크  ※ 원본 영상이 있을 때만
+  p7_viser_view.py             viser로 3D 뼈대 + 프레임별 예측을 브라우저에서 돌려 보기 (영상 없이 키포인트만으로 실행)
+  write_requirements.py        지금 환경의 라이브러리 버전으로 requirements.txt 생성
   run_cv.py                    영상 단위 5분할 교차 검증 (실험 비교용)
 utils/common.py                공통 전처리 · 특징 · 모델 정의
 data/
@@ -80,6 +85,17 @@ python scripts/p5_demo_video.py --exp final_E8 --video <영상1>.mp4 --name 시�
 ```
 
 결과: `results/<exp>/demo/`
+
+데모 영상 오른쪽 패널에는 모델이 실제로 보는 입력(MediaPipe 3D 관절 33개 뼈대)과 최근 1초(모델 입력 창)의 손목 궤적을 그립니다. 뼈대 색은 지금 예측 클래스입니다.
+
+### 3D 뼈대 보기 (viser, 선택)
+
+```bash
+pip install viser
+python scripts/p7_viser_view.py --exp final_E8 --name 여자_해머   # 브라우저로 http://localhost:8080
+```
+
+원본 영상이 없어도 레포의 키포인트만으로 돌아갑니다. 재생·속도·프레임 슬라이더와 지금 예측·정답이 표시됩니다.
 
 ## 5. 결과 요약
 
