@@ -90,8 +90,8 @@ def skeleton_panel(sk, now, pred, ph, fonts):
     panel = Image.new("RGB", (PANEL_W, ph), (24, 27, 32))
     d = ImageDraw.Draw(panel)
     f_mid, f_small = fonts
-    d.text((18, 14), "모델이 보는 입력", font=f_mid, fill=(235, 235, 235))
-    d.text((18, 44), "MediaPipe 3D 관절 33개 · 비스듬히 본 모습", font=f_small, fill=(160, 168, 178))
+    d.text((18, 14), "3D 관절", font=f_mid, fill=(235, 235, 235))
+    d.text((18, 44), "MediaPipe", font=f_small, fill=(160, 168, 178))
     cx, cy, sc = PANEL_W // 2, int(ph * 0.52), ph * 0.30
     # 바닥 격자
     g = np.array([[gx, -0.85, gz] for gx in np.linspace(-0.8, 0.8, 5) for gz in (-0.8, 0.8)])
@@ -124,8 +124,8 @@ def skeleton_panel(sk, now, pred, ph, fonts):
     for j in range(33):
         r = 4 if j in (0, 11, 12, 15, 16, 23, 24, 27, 28) else 2
         d.ellipse([xy[j][0] - r, xy[j][1] - r, xy[j][0] + r, xy[j][1] + r], fill=(245, 245, 245))
-    d.text((18, ph - 52), "노랑 선: 최근 1초 손목 궤적 (모델이 한 번에 보는 길이)", font=f_small, fill=(255, 214, 90))
-    d.text((18, ph - 28), "뼈대 색: 지금 판정 (주황 해머질 · 파랑 삽질 · 회색 대기)", font=f_small, fill=(180, 186, 194))
+    d.text((18, ph - 52), "노랑 선: 최근 1초 손목 궤적", font=f_small, fill=(255, 214, 90))
+    d.text((18, ph - 28), "주황 해머질 · 파랑 삽질 · 회색 대기", font=f_small, fill=(180, 186, 194))
     return np.array(panel)
 
 

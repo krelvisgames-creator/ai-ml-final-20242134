@@ -16,6 +16,7 @@
 실행 예:  python scripts/p2_create_dataset.py --feat raw --tag baseline
 """
 import argparse
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -54,6 +55,11 @@ def cap(X, y, idx, k, rng):
     return [X[i] for i in keep], [y[i] for i in keep], [idx[i] for i in keep]
 
 
+def source_of(stem):
+    """사람별·영역별로 잘라 낸 조각 이름에서 원본 영상 이름을 돌려준다."""
+    return re.sub(r"(_(crop|mid|right|left|black|grey))+$", "", stem)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--feat", default="raw", choices=["raw", "norm", "motion", "dyn", "dynarm"])
@@ -74,22 +80,28 @@ def main():
     rng = np.random.default_rng(args.seed)
     segs = read_labels_csv()
 
-    # ---- 학습·검증: 클래스 폴더별로 영상 단위 분할
+    # ---- 학습·검증: 클래스 폴더별로 '원본 영상' 단위 분할
+    # 한 원본 영상에서 사람별로 잘라 낸 조각(_mid/_right, _black/_grey, _crop)은 같은 묶음으로 묶어
+    # 학습과 검증에 나뉘어 들어가지 않게 한다 (같은 장면·촬영 세션이 양쪽에 새지 않도록).
     split_files = {"train": [], "val": []}
     for cls in CLASSES:
         paths = sorted((PROCESSED / "train" / cls).glob("*.npz"))
-        if len(paths) < 2:
-            print(f"경고: '{cls}' 학습 영상이 {len(paths)}개뿐입니다 (검증 분할에 최소 2개 필요).")
+        groups = {}
+        for pth in paths:
+            groups.setdefault(source_of(pth.stem), []).append(pth)
+        keys = sorted(groups)
+        if len(keys) < 2:
+            print(f"경고: '{cls}' 원본 영상이 {len(keys)}개뿐입니다 (검증 분할에 최소 2개 필요).")
             split_files["train"] += paths
             continue
-        order = np.random.default_rng(args.seed).permutation(len(paths))
+        order = np.random.default_rng(args.seed).permutation(len(keys))
         if args.n_folds > 1:
             val_idx = set(order[args.fold::args.n_folds].tolist())
         else:
-            n_val = min(max(1, round(len(paths) * args.val_ratio)), len(paths) - 1)
+            n_val = min(max(1, round(len(keys) * args.val_ratio)), len(keys) - 1)
             val_idx = set(order[:n_val].tolist())
-        split_files["val"] += [p for i, p in enumerate(paths) if i in val_idx]
-        split_files["train"] += [p for i, p in enumerate(paths) if i not in val_idx]
+        for i, key in enumerate(keys):
+            split_files["val" if i in val_idx else "train"] += groups[key]
     split_files["test"] = sorted((PROCESSED / "test").glob("*/*.npz"))
 
     meta = {"args": vars(args), "classes": CLASSES, "videos": {}, "windows": {}}

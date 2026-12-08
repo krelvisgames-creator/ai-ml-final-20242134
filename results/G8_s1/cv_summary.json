@@ -1,0 +1,107 @@
+{
+  "exp": "G8_s1",
+  "args": {
+    "exp": "G8_s1",
+    "n_folds": 5,
+    "feat": "dynarm",
+    "seq": 30,
+    "stride": 15,
+    "smooth": 5,
+    "mirror": false,
+    "max_per_video": 0,
+    "model": "tcn",
+    "epochs": 30,
+    "lr": 0.001,
+    "standardize": true,
+    "balance": false,
+    "seed": 1,
+    "note": "원본 영상 단위 분할 확인"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "val_videos": [
+        "hammer/Hammer03_crop",
+        "hammer/s8LRGALu_h8",
+        "shovel/HmyvWOXlSt0",
+        "shovel/shovel2_crop",
+        "idle/KakaoTalk_20261208_164556420_black",
+        "idle/KakaoTalk_20261208_164601402_black",
+        "idle/KakaoTalk_20261208_164601402_grey"
+      ],
+      "acc": 0.9202,
+      "f1": 0.9177,
+      "windows": 213
+    },
+    {
+      "fold": 1,
+      "val_videos": [
+        "hammer/851PGyIQEss",
+        "hammer/Hammer02_crop",
+        "shovel/shovel1_crop",
+        "idle/KakaoTalk_20261208_164548124",
+        "idle/KakaoTalk_20261208_164554849"
+      ],
+      "acc": 0.9407,
+      "f1": 0.902,
+      "windows": 135
+    },
+    {
+      "fold": 2,
+      "val_videos": [
+        "hammer/wFXKSWzuHe0",
+        "shovel/shovel4_crop",
+        "idle/KakaoTalk_20261208_174239352"
+      ],
+      "acc": 0.85,
+      "f1": 0.8267,
+      "windows": 120
+    },
+    {
+      "fold": 3,
+      "val_videos": [
+        "hammer/PAQI7y61TY0",
+        "shovel/shovel3_crop",
+        "idle/KakaoTalk_20261208_164559314"
+      ],
+      "acc": 1.0,
+      "f1": 1.0,
+      "windows": 55
+    },
+    {
+      "fold": 4,
+      "val_videos": [
+        "hammer/Hammer01_mid",
+        "hammer/Hammer01_right",
+        "shovel/htjqQO1XASQ",
+        "idle/KakaoTalk_20261208_164550046"
+      ],
+      "acc": 0.9296,
+      "f1": 0.9346,
+      "windows": 71
+    }
+  ],
+  "f1_mean": 0.9162,
+  "f1_std": 0.0558,
+  "acc_mean": 0.9281,
+  "acc_std": 0.0479,
+  "pooled_acc": 0.9192,
+  "pooled_f1": 0.9136,
+  "confusion": [
+    [
+      138,
+      13,
+      1
+    ],
+    [
+      5,
+      144,
+      12
+    ],
+    [
+      1,
+      16,
+      264
+    ]
+  ]
+}

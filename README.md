@@ -69,7 +69,7 @@ python scripts/p3_train.py --data baseline --model mlp --exp baseline
 
 ```bash
 python scripts/run_cv.py --exp E1_baseline --feat raw --model mlp
-python scripts/run_cv.py --exp E8 --feat dynarm --smooth 5 --model tcn --standardize
+python scripts/run_cv.py --exp E8 --feat dynarm --smooth 5 --model tcn --standardize --seed 42   # 시드 1, 2도 같은 방식
 ```
 
 ## 4. 데모 실행
@@ -109,6 +109,8 @@ python scripts/p7_viser_view.py --exp final_E8 --name 여자_해머   # 브라�
 | E6 | 좌표 빼고 움직임만 48 | TCN | 0.903 (시드 3개) |
 | E7 | E6 + 팔 각도 5 = 53 | TCN | 0.910 (시드 3개) |
 | **E8 최종** | **E7과 같음, 튜토리얼 라벨 수정** | **TCN** | **0.929 (시드 3개), 정확도 93.3%** |
+
+분할 단위 주의: E1~E8은 잘라 낸 파일 단위로 나눠서, 한 원본 영상에서 사람별로 자른 두 조각이 학습·검증에 갈라진 경우가 2쌍 있었습니다(`Hammer01_mid/right`, `KakaoTalk_..._164601402_black/grey`). 지금 `p2_create_dataset.py`는 원본 영상 단위로 묶어 나눕니다. 이 방식으로 최종 설정을 다시 돌린 결과는 **F1 0.922 (시드 3개: 0.921 · 0.916 · 0.928), 정확도 93.3%**로 차이가 시드 간 차이 수준입니다(`results/G8_s*`). 위 명령으로 E8을 다시 돌리면 이 값이 나옵니다.
 
 ### 처음 보는 시험 영상 (4개, 151초, 프레임 단위, 2초 규칙 적용)
 
