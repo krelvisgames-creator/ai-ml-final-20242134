@@ -1,0 +1,107 @@
+{
+  "exp": "E2_norm",
+  "args": {
+    "exp": "E2_norm",
+    "n_folds": 5,
+    "feat": "norm",
+    "seq": 30,
+    "stride": 15,
+    "smooth": 1,
+    "mirror": false,
+    "max_per_video": 0,
+    "model": "mlp",
+    "epochs": 30,
+    "lr": 0.001,
+    "standardize": true,
+    "balance": false,
+    "seed": 42,
+    "note": "골반 중심+어깨너비로 크기 맞춤"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "val_videos": [
+        "hammer/Hammer01_mid",
+        "hammer/Hammer02_crop",
+        "shovel/HmyvWOXlSt0",
+        "shovel/shovel2_crop",
+        "idle/KakaoTalk_20261208_164550046",
+        "idle/KakaoTalk_20261208_164556420_black"
+      ],
+      "acc": 0.8555,
+      "f1": 0.8581,
+      "windows": 173
+    },
+    {
+      "fold": 1,
+      "val_videos": [
+        "hammer/Hammer03_crop",
+        "hammer/PAQI7y61TY0",
+        "shovel/shovel1_crop",
+        "idle/KakaoTalk_20261208_164559314",
+        "idle/KakaoTalk_20261208_164601402_black"
+      ],
+      "acc": 0.9176,
+      "f1": 0.9327,
+      "windows": 85
+    },
+    {
+      "fold": 2,
+      "val_videos": [
+        "hammer/851PGyIQEss",
+        "hammer/Hammer01_right",
+        "shovel/shovel4_crop",
+        "idle/KakaoTalk_20261208_164548124",
+        "idle/KakaoTalk_20261208_164554849"
+      ],
+      "acc": 0.7121,
+      "f1": 0.7409,
+      "windows": 132
+    },
+    {
+      "fold": 3,
+      "val_videos": [
+        "hammer/wFXKSWzuHe0",
+        "shovel/shovel3_crop",
+        "idle/KakaoTalk_20261208_174239352"
+      ],
+      "acc": 0.6127,
+      "f1": 0.6338,
+      "windows": 142
+    },
+    {
+      "fold": 4,
+      "val_videos": [
+        "hammer/s8LRGALu_h8",
+        "shovel/htjqQO1XASQ",
+        "idle/KakaoTalk_20261208_164601402_grey"
+      ],
+      "acc": 0.7383,
+      "f1": 0.6125,
+      "windows": 107
+    }
+  ],
+  "f1_mean": 0.7556,
+  "f1_std": 0.1244,
+  "acc_mean": 0.7672,
+  "acc_std": 0.1079,
+  "pooled_acc": 0.7606,
+  "pooled_f1": 0.7542,
+  "confusion": [
+    [
+      173,
+      8,
+      16
+    ],
+    [
+      36,
+      115,
+      10
+    ],
+    [
+      38,
+      45,
+      198
+    ]
+  ]
+}

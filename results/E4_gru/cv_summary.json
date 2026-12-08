@@ -1,0 +1,107 @@
+{
+  "exp": "E4_gru",
+  "args": {
+    "exp": "E4_gru",
+    "n_folds": 5,
+    "feat": "motion",
+    "seq": 30,
+    "stride": 15,
+    "smooth": 5,
+    "mirror": false,
+    "max_per_video": 0,
+    "model": "gru",
+    "epochs": 30,
+    "lr": 0.001,
+    "standardize": true,
+    "balance": false,
+    "seed": 42,
+    "note": "시간 순서를 읽는 GRU"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "val_videos": [
+        "hammer/Hammer01_mid",
+        "hammer/Hammer02_crop",
+        "shovel/HmyvWOXlSt0",
+        "shovel/shovel2_crop",
+        "idle/KakaoTalk_20261208_164550046",
+        "idle/KakaoTalk_20261208_164556420_black"
+      ],
+      "acc": 0.8382,
+      "f1": 0.8408,
+      "windows": 173
+    },
+    {
+      "fold": 1,
+      "val_videos": [
+        "hammer/Hammer03_crop",
+        "hammer/PAQI7y61TY0",
+        "shovel/shovel1_crop",
+        "idle/KakaoTalk_20261208_164559314",
+        "idle/KakaoTalk_20261208_164601402_black"
+      ],
+      "acc": 0.8706,
+      "f1": 0.8731,
+      "windows": 85
+    },
+    {
+      "fold": 2,
+      "val_videos": [
+        "hammer/851PGyIQEss",
+        "hammer/Hammer01_right",
+        "shovel/shovel4_crop",
+        "idle/KakaoTalk_20261208_164548124",
+        "idle/KakaoTalk_20261208_164554849"
+      ],
+      "acc": 0.9697,
+      "f1": 0.9694,
+      "windows": 132
+    },
+    {
+      "fold": 3,
+      "val_videos": [
+        "hammer/wFXKSWzuHe0",
+        "shovel/shovel3_crop",
+        "idle/KakaoTalk_20261208_174239352"
+      ],
+      "acc": 0.5915,
+      "f1": 0.6083,
+      "windows": 142
+    },
+    {
+      "fold": 4,
+      "val_videos": [
+        "hammer/s8LRGALu_h8",
+        "shovel/htjqQO1XASQ",
+        "idle/KakaoTalk_20261208_164601402_grey"
+      ],
+      "acc": 0.8972,
+      "f1": 0.8882,
+      "windows": 107
+    }
+  ],
+  "f1_mean": 0.836,
+  "f1_std": 0.1215,
+  "acc_mean": 0.8334,
+  "acc_std": 0.1285,
+  "pooled_acc": 0.8247,
+  "pooled_f1": 0.8162,
+  "confusion": [
+    [
+      181,
+      5,
+      11
+    ],
+    [
+      32,
+      123,
+      6
+    ],
+    [
+      14,
+      44,
+      223
+    ]
+  ]
+}

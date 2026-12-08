@@ -1,0 +1,47 @@
+{
+  "subhand_field": {
+    "folder": "field",
+    "seconds": 19.7,
+    "frame_acc": null,
+    "frame_acc_raw": null,
+    "hold_s": 2.0,
+    "work_ratio_pred": 1.0,
+    "work_ratio_true": null
+  },
+  "남자_해머": {
+    "folder": "hammer",
+    "seconds": 47.5,
+    "frame_acc": 0.35,
+    "frame_acc_raw": 0.417,
+    "hold_s": 2.0,
+    "work_ratio_pred": 0.119,
+    "work_ratio_true": 0.579
+  },
+  "여자_해머": {
+    "folder": "hammer",
+    "seconds": 34.6,
+    "frame_acc": 0.999,
+    "frame_acc_raw": 0.765,
+    "hold_s": 2.0,
+    "work_ratio_pred": 0.814,
+    "work_ratio_true": 0.815
+  },
+  "남자_삽질+해머": {
+    "folder": "mixed",
+    "seconds": 45.8,
+    "frame_acc": 0.445,
+    "frame_acc_raw": 0.437,
+    "hold_s": 2.0,
+    "work_ratio_pred": 0.88,
+    "work_ratio_true": 0.883
+  },
+  "shovel_Real": {
+    "folder": "shovel",
+    "seconds": 23.5,
+    "frame_acc": 0.659,
+    "frame_acc_raw": 0.503,
+    "hold_s": 2.0,
+    "work_ratio_pred": 0.659,
+    "work_ratio_true": 1.0
+  }
+}

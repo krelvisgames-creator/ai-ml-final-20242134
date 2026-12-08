@@ -1,0 +1,56 @@
+{
+  "exp": "final_E7",
+  "data": "final7",
+  "model": "tcn",
+  "feat": "dynarm",
+  "seq": 30,
+  "smooth": 5,
+  "mirror": false,
+  "standardize": true,
+  "balance": false,
+  "best_epoch": 23,
+  "params": 38019,
+  "input_shape": "(N, 30, 53)",
+  "train_windows": {
+    "hammer": 145,
+    "shovel": 139,
+    "idle": 234
+  },
+  "videos": {
+    "hammer": {
+      "train": 6,
+      "val": 2
+    },
+    "shovel": {
+      "train": 5,
+      "val": 1
+    },
+    "idle": {
+      "train": 6,
+      "val": 2
+    },
+    "field": {
+      "test": 2
+    }
+  },
+  "train_time_s": 3.3,
+  "val_acc": 0.9421,
+  "val_f1": 0.9273,
+  "val_cm": [
+    [
+      47,
+      5,
+      0
+    ],
+    [
+      2,
+      20,
+      0
+    ],
+    [
+      0,
+      0,
+      47
+    ]
+  ]
+}

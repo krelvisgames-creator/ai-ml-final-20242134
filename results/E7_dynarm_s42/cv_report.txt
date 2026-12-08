@@ -1,0 +1,9 @@
+              precision    recall  f1-score   support
+
+      hammer      0.960     0.848     0.900       197
+      shovel      0.925     0.913     0.919       161
+        idle      0.912     0.993     0.951       281
+
+    accuracy                          0.928       639
+   macro avg      0.932     0.918     0.923       639
+weighted avg      0.930     0.928     0.927       639

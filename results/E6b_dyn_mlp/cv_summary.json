@@ -1,0 +1,107 @@
+{
+  "exp": "E6b_dyn_mlp",
+  "args": {
+    "exp": "E6b_dyn_mlp",
+    "n_folds": 5,
+    "feat": "dyn",
+    "seq": 30,
+    "stride": 15,
+    "smooth": 5,
+    "mirror": false,
+    "max_per_video": 0,
+    "model": "mlp",
+    "epochs": 30,
+    "lr": 0.001,
+    "standardize": true,
+    "balance": false,
+    "seed": 42,
+    "note": "자세 좌표 빼고 움직임만 (MLP)"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "val_videos": [
+        "hammer/Hammer01_mid",
+        "hammer/Hammer02_crop",
+        "shovel/HmyvWOXlSt0",
+        "shovel/shovel2_crop",
+        "idle/KakaoTalk_20261208_164550046",
+        "idle/KakaoTalk_20261208_164556420_black"
+      ],
+      "acc": 0.7861,
+      "f1": 0.7901,
+      "windows": 173
+    },
+    {
+      "fold": 1,
+      "val_videos": [
+        "hammer/Hammer03_crop",
+        "hammer/PAQI7y61TY0",
+        "shovel/shovel1_crop",
+        "idle/KakaoTalk_20261208_164559314",
+        "idle/KakaoTalk_20261208_164601402_black"
+      ],
+      "acc": 0.9412,
+      "f1": 0.9103,
+      "windows": 85
+    },
+    {
+      "fold": 2,
+      "val_videos": [
+        "hammer/851PGyIQEss",
+        "hammer/Hammer01_right",
+        "shovel/shovel4_crop",
+        "idle/KakaoTalk_20261208_164548124",
+        "idle/KakaoTalk_20261208_164554849"
+      ],
+      "acc": 0.9621,
+      "f1": 0.9511,
+      "windows": 132
+    },
+    {
+      "fold": 3,
+      "val_videos": [
+        "hammer/wFXKSWzuHe0",
+        "shovel/shovel3_crop",
+        "idle/KakaoTalk_20261208_174239352"
+      ],
+      "acc": 0.8521,
+      "f1": 0.7834,
+      "windows": 142
+    },
+    {
+      "fold": 4,
+      "val_videos": [
+        "hammer/s8LRGALu_h8",
+        "shovel/htjqQO1XASQ",
+        "idle/KakaoTalk_20261208_164601402_grey"
+      ],
+      "acc": 0.8692,
+      "f1": 0.8385,
+      "windows": 107
+    }
+  ],
+  "f1_mean": 0.8547,
+  "f1_std": 0.0662,
+  "acc_mean": 0.8821,
+  "acc_std": 0.0635,
+  "pooled_acc": 0.8717,
+  "pooled_f1": 0.8541,
+  "confusion": [
+    [
+      159,
+      19,
+      19
+    ],
+    [
+      24,
+      119,
+      18
+    ],
+    [
+      0,
+      2,
+      279
+    ]
+  ]
+}

@@ -1,0 +1,22 @@
+﻿exp,seed,feat,seq,smooth,mirror,model,standardize,balance,f1_mean,f1_std,acc_mean,pooled_f1,hammer_recall,shovel_recall,idle_recall,note
+E1_baseline,42,raw,30,1,False,mlp,False,False,0.7659,0.1801,0.7765,0.761,0.772,0.745,0.776,"베이스라인: 관절 좌표 그대로, 제공 MLP"
+E2_norm,42,norm,30,1,False,mlp,True,False,0.7556,0.1244,0.7672,0.7542,0.878,0.714,0.705,골반 중심+어깨너비로 크기 맞춤
+E3_motion,42,motion,30,5,False,mlp,True,False,0.8228,0.0662,0.8343,0.826,0.848,0.752,0.868,손목 속도·가속도+상체 숙임 각도
+E4_gru,42,motion,30,5,False,gru,True,False,0.836,0.1215,0.8334,0.8162,0.919,0.764,0.794,시간 순서를 읽는 GRU
+E4b_tcn,42,motion,30,5,False,tcn,True,False,0.8453,0.1428,0.8322,0.8196,0.909,0.776,0.772,짧은 시간 패턴을 잡는 1차원 합성곱
+E5_seq60,42,motion,60,5,False,mlp,True,False,0.7665,0.1248,0.7802,0.7593,0.926,0.673,0.715,창 2초
+E6_dyn_tcn,42,dyn,30,5,False,tcn,True,False,0.907,0.0556,0.9134,0.8926,0.838,0.882,0.961,자세 좌표 빼고 움직임만 (TCN)
+E6b_dyn_mlp,42,dyn,30,5,False,mlp,True,False,0.8547,0.0662,0.8821,0.8541,0.807,0.739,0.993,자세 좌표 빼고 움직임만 (MLP)
+E6_dyn_tcn_s1,1,dyn,30,5,False,tcn,True,False,0.8988,0.0586,0.9155,0.8975,0.853,0.851,0.975,E6 시드 반복
+E4b_tcn_s1,1,motion,30,5,False,tcn,True,False,0.8711,0.1143,0.8878,0.8659,0.863,0.783,0.936,E4b 시드 반복
+E6_dyn_tcn_s2,2,dyn,30,5,False,tcn,True,False,0.9033,0.054,0.9177,0.9021,0.843,0.876,0.975,E6 시드 반복
+E4b_tcn_s2,2,motion,30,5,False,tcn,True,False,0.8835,0.1204,0.8927,0.8704,0.868,0.832,0.907,E4b 시드 반복
+E7_dynarm_s42,42,dynarm,30,5,False,tcn,True,False,0.9237,0.0665,0.9379,0.9232,0.848,0.913,0.993,해머↔삽 혼동 → 팔 각도만 다시 추가 (TCN)
+E7_dynarm_s1,1,dynarm,30,5,False,tcn,True,False,0.9162,0.0828,0.932,0.9146,0.838,0.907,0.986,해머↔삽 혼동 → 팔 각도만 다시 추가 (TCN)
+E7_dynarm_s2,2,dynarm,30,5,False,tcn,True,False,0.8891,0.0658,0.9127,0.8994,0.843,0.87,0.972,해머↔삽 혼동 → 팔 각도만 다시 추가 (TCN)
+E8_relabel_s42,42,dynarm,30,5,False,tcn,True,False,0.8593,0.1508,0.9103,0.8964,0.892,0.87,0.924,틀린 장면 재확인 → 튜토리얼 2개 구간 라벨 수정 (E7과 같은 설정)
+E8_relabel_s1,1,dynarm,30,5,False,tcn,True,False,0.8695,0.1428,0.9258,0.9106,0.892,0.882,0.951,틀린 장면 재확인 → 튜토리얼 2개 구간 라벨 수정 (E7과 같은 설정)
+E8_relabel_s2,2,dynarm,30,5,False,tcn,True,False,0.8638,0.1454,0.922,0.9064,0.898,0.87,0.944,틀린 장면 재확인 → 튜토리얼 2개 구간 라벨 수정 (E7과 같은 설정)
+E8_relabel_s42,42,dynarm,30,5,False,tcn,True,False,0.9344,0.0483,0.9442,0.9328,0.914,0.888,0.982,"틀린 장면 재확인 → 튜토리얼 라벨 수정(851 구간 축소, wFXK 기준 미달로 제외), E7과 같은 설정"
+E8_relabel_s1,1,dynarm,30,5,False,tcn,True,False,0.9328,0.0569,0.9406,0.9269,0.908,0.882,0.979,"틀린 장면 재확인 → 튜토리얼 라벨 수정(851 구간 축소, wFXK 기준 미달로 제외), E7과 같은 설정"
+E8_relabel_s2,2,dynarm,30,5,False,tcn,True,False,0.9197,0.0593,0.9312,0.9156,0.908,0.839,0.982,"틀린 장면 재확인 → 튜토리얼 라벨 수정(851 구간 축소, wFXK 기준 미달로 제외), E7과 같은 설정"

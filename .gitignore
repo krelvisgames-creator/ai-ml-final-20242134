@@ -1,0 +1,17 @@
+# 영상은 올리지 않는다 (개인정보 · 용량)
+data/raw_videos/
+results/*/demo/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+# 스크립트로 다시 만들 수 있는 것
+data/processed/
+data/dataset/
+__pycache__/
+.vscode/
+.idea/
+# 임시 파일
+pip_freeze*
+*.pyc

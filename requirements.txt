@@ -1,0 +1,10 @@
+# Python 3.10.22 에서 확인한 버전 (scripts/write_requirements.py 로 생성)
+mediapipe==0.10.21
+opencv-python==4.11.0.86
+protobuf==4.25.3
+numpy==1.26.4
+pandas==2.3.3
+torch==2.14.1
+scikit-learn==1.7.2
+matplotlib==3.10.9
+pillow==12.3.0
